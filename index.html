@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Canım Annecim 💗</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;700&family=Parisienne&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      overflow-x:hidden;
+      background:
+      radial-gradient(circle at top left,#ffb6d9 0%,transparent 35%),
+      radial-gradient(circle at bottom right,#ffc0e7 0%,transparent 35%),
+      linear-gradient(135deg,#ffb6d9,#ffd2ea,#ffe4f3);
+
+      min-height:100vh;
+      color:white;
+      position:relative;
+    }
+
+    /* GLOW EFEKTLER */
+    .glow1,.glow2{
+      position:fixed;
+      width:500px;
+      height:500px;
+      border-radius:50%;
+      filter:blur(120px);
+      z-index:0;
+      opacity:.35;
+    }
+
+    .glow1{
+      background:#ff4fa0;
+      top:-120px;
+      left:-120px;
+      animation:moveGlow 8s infinite alternate ease-in-out;
+    }
+
+    .glow2{
+      background:#ff8bc5;
+      bottom:-120px;
+      right:-120px;
+      animation:moveGlow 10s infinite alternate ease-in-out;
+    }
+
+    @keyframes moveGlow{
+      from{
+        transform:translateY(0px) translateX(0px);
+      }
+      to{
+        transform:translateY(40px) translateX(40px);
+      }
+    }
+
+    /* KALPLER */
+
+    .hearts{
+      position:fixed;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:0;
+      top:0;
+      left:0;
+    }
+
+    .heart{
+      position:absolute;
+      bottom:-80px;
+      font-size:25px;
+      opacity:.75;
+      animation:float linear infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) rotate(0deg) scale(.8);
+        opacity:0;
+      }
+
+      10%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120vh) rotate(360deg) scale(1.2);
+        opacity:0;
+      }
+    }
+
+    /* ANA */
+
+    .container{
+      position:relative;
+      z-index:2;
+      width:100%;
+      min-height:100vh;
+      padding:40px 20px 100px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* HERO */
+
+    .hero{
+      text-align:center;
+      margin-top:30px;
+      animation:fadeUp 1.5s ease;
+    }
+
+    .mini-text{
+      letter-spacing:5px;
+      font-size:14px;
+      margin-bottom:15px;
+      color:#fff3f9;
+    }
+
+    .hero h1{
+      font-family:'Great Vibes',cursive;
+      font-size:120px;
+      line-height:1.1;
+      text-shadow:
+      0 0 20px rgba(255,255,255,.8),
+      0 0 40px rgba(255,255,255,.4);
+    }
+
+    .hero p{
+      margin-top:25px;
+      font-size:23px;
+      max-width:900px;
+      color:#fff7fb;
+      line-height:1.8;
+    }
+
+    /* CAM KART */
+
+    .main-card{
+      width:100%;
+      max-width:1200px;
+      margin-top:80px;
+      border-radius:40px;
+      padding:50px;
+      display:flex;
+      gap:50px;
+      align-items:center;
+
+      background:rgba(255,255,255,.16);
+      backdrop-filter:blur(18px);
+
+      border:1px solid rgba(255,255,255,.3);
+
+      box-shadow:
+      0 10px 40px rgba(255,105,180,.25),
+      inset 0 0 30px rgba(255,255,255,.1);
+
+      animation:fadeUp 2.2s ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .main-card::before{
+      content:"";
+      position:absolute;
+      width:300px;
+      height:300px;
+      background:rgba(255,255,255,.08);
+      border-radius:50%;
+      top:-120px;
+      right:-120px;
+    }
+
+    /* FOTO */
+
+    .photo-area{
+      position:relative;
+    }
+
+    .photo-ring{
+      position:absolute;
+      inset:-15px;
+      border-radius:35px;
+      background:linear-gradient(135deg,#fff,#ff7ec5,#ffd6ec,#fff);
+      animation:rotateBorder 8s linear infinite;
+      z-index:0;
+      filter:blur(.4px);
+    }
+
+    @keyframes rotateBorder{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+
+    .photo{
+      position:relative;
+      z-index:1;
+      width:350px;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:
+      0 0 40px rgba(255,255,255,.35),
+      0 0 90px rgba(255,105,180,.35);
+    }
+
+    .photo img{
+      width:100%;
+      display:block;
+      transition:.5s;
+    }
+
+    .photo:hover img{
+      transform:scale(1.05);
+    }
+
+    /* YAZILAR */
+
+    .content{
+      flex:1;
+    }
+
+    .content h2{
+      font-family:'Parisienne',cursive;
+      font-size:80px;
+      margin-bottom:25px;
+      text-shadow:0 0 20px rgba(255,255,255,.35);
+    }
+
+    .content p{
+      font-size:20px;
+      line-height:2;
+      color:#fff8fc;
+    }
+
+    /* KUTULAR */
+
+    .quote-section{
+      width:100%;
+      max-width:1200px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+      margin-top:45px;
+    }
+
+    .quote-box{
+      background:rgba(255,255,255,.15);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:30px;
+      padding:30px;
+      box-shadow:0 10px 25px rgba(255,105,180,.18);
+      transition:.35s;
+    }
+
+    .quote-box:hover{
+      transform:translateY(-10px) scale(1.02);
+    }
+
+    .quote-box h3{
+      font-size:28px;
+      margin-bottom:15px;
+    }
+
+    .quote-box p{
+      line-height:1.8;
+      color:#fff7fb;
+    }
+
+    /* ALT YAZI */
+
+    .bottom-text{
+      margin-top:70px;
+      text-align:center;
+      animation:fadeUp 3s ease;
+    }
+
+    .bottom-text h2{
+      font-family:'Great Vibes',cursive;
+      font-size:75px;
+      margin-bottom:15px;
+    }
+
+    .bottom-text p{
+      font-size:20px;
+      color:#fff9fc;
+    }
+
+    /* ANİMASYON */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:950px){
+
+      .hero h1{
+        font-size:80px;
+      }
+
+      .main-card{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .content h2{
+        font-size:60px;
+      }
+
+      .photo{
+        width:280px;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .hero h1{
+        font-size:58px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      .content h2{
+        font-size:48px;
+      }
+
+      .content p{
+        font-size:17px;
+      }
+
+      .bottom-text h2{
+        font-size:52px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- GLOW -->
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+
+  <!-- KALPLER -->
+  <div class="hearts">
+    <div class="heart" style="left:5%; animation-duration:10s;">💗</div>
+    <div class="heart" style="left:15%; animation-duration:13s;">💖</div>
+    <div class="heart" style="left:25%; animation-duration:11s;">💕</div>
+    <div class="heart" style="left:35%; animation-duration:15s;">💞</div>
+    <div class="heart" style="left:45%; animation-duration:9s;">💗</div>
+    <div class="heart" style="left:55%; animation-duration:14s;">💖</div>
+    <div class="heart" style="left:65%; animation-duration:12s;">💕</div>
+    <div class="heart" style="left:75%; animation-duration:16s;">💞</div>
+    <div class="heart" style="left:85%; animation-duration:10s;">💗</div>
+    <div class="heart" style="left:95%; animation-duration:13s;">💖</div>
+  </div>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="mini-text">
+        İYİ Kİ BENİM ANNEMSİN 💖
+      </div>
+
+      <h1>
+        Anneler Günün Kutlu Olsun<br>
+        Canım Annecim 💗
+      </h1>
+
+      <p>
+        Hayatım boyunca attığım her adımda sevgisini hissettiğim,
+        gülüşüyle içimi huzurla dolduran,
+        dünyanın en güzel kalbine sahip kadına...
+      </p>
+
+    </section>
+
+    <!-- ANA KART -->
+    <section class="main-card">
+
+      <div class="photo-area">
+
+        <div class="photo-ring"></div>
+
+        <div class="photo">
+          <img src="emine.jpeg" alt="Anne Fotoğrafı">
+        </div>
+
+      </div>
+
+      <div class="content">
+
+        <h2>Dünya'nın En Güzel Kadını 🌸</h2>
+
+        <p>
+          Sen sadece bir anne değil,
+          aynı zamanda sevginin en saf hali,
+          huzurun en güzel tanımı
+          ve bu hayattaki en değerli hediyemsin...
+          <br><br>
+
+          Ne zaman yorulsam bana güç veren,
+          ne zaman düşsem elimden tutan hep sen oldun.
+          Bir insanın kalbi bu kadar güzel olabilir mi diye düşündüğümde,
+          aklıma hep sen geliyorsun.
+          <br><br>
+
+          İyi ki varsın annecim...
+          Senin sevgin dünyadaki her şeyden daha değerli 💖
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- KUTULAR -->
+    <section class="quote-section">
+
+      <div class="quote-box">
+        <h3>💗 Sevgin</h3>
+        <p>
+          Senin sevgin her zaman en güvenli limanım oldu.
+          Dünyada hiçbir şey annenin sevgisi kadar gerçek olamaz.
+        </p>
+      </div>
+
+      <div class="quote-box">
+        <h3>🌸 Gülüşün</h3>
+        <p>
+          Bir insanın gülüşü bir evi güzelleştirebilir mi?
+          Seninki bütün hayatımı güzelleştiriyor...
+        </p>
+      </div>
+
+      <div class="quote-box">
+        <h3>✨ İyi Ki Varsın</h3>
+        <p>
+          Hayatıma kattığın her şey için teşekkür ederim.
+          Sen benim en büyük şansımsın annecim.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ALT -->
+    <section class="bottom-text">
+
+      <h2>Seni Çok Seviyorum 💕</h2>
+
+      <p>
+        Bu küçük site, sana olan sevgimin küçücük bir parçası sadece...
+        Çünkü sen her şeyin en güzelini hak ediyorsun 🌷
+      </p>
+
+    </section>
+
+  </div>
+
+</body>
+</html>
